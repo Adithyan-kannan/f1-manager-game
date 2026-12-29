@@ -13,6 +13,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="F1 Manager">
+<meta name="screen-orientation" content="landscape">
+<meta name="x5-orientation" content="landscape">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -197,15 +199,8 @@ tr.dnf td{opacity:.62}
 .achIcon{font-size:28px;width:52px;height:52px;border-radius:14px;background:var(--panel2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 @media(prefers-reduced-motion:reduce){#drawer,#scrim{transition:none}}@media(prefers-reduced-motion:reduce){.sheet{animation:none}button:active{transform:none}}
 
-/* ===== v3.1 horizontal game: landscape-first layout ===== */
-@media(orientation:landscape) and (min-width:700px){
- .wrap{max-width:1180px;padding-left:calc(88px + var(--sal));padding-bottom:18px}
- body{padding-bottom:0}
- #tabs{left:0;right:auto;top:0;bottom:0;width:72px;flex-direction:column;border-top:0;border-right:1px solid var(--line);padding:calc(10px + var(--sat)) 0 calc(10px + var(--sab)) var(--sal)}
- #tabs button{flex:0 0 auto;padding:12px 1px}
- #hdr{margin-left:calc(-88px - var(--sal))}
- .g3{grid-template-columns:repeat(3,1fr)}
-}
+/* (v3.1's race-only landscape block was replaced by the v3.2
+   horizontal-everywhere shell at the end of this stylesheet.) */
 /* live race: map-first stage, positions tower on the left */
 body.racing{padding-bottom:0}
 body.racing .wrap{max-width:none;padding:calc(8px + var(--sat)) calc(8px + var(--sar)) calc(8px + var(--sab)) calc(8px + var(--sal))}
@@ -267,17 +262,177 @@ body.racing #tabs{display:none!important}
 .pauseGrid{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;align-items:start}
 @media(orientation:portrait){.pauseGrid{grid-template-columns:1fr}}
 .statGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+
+/* ===== v3.2 HORIZONTAL EVERYWHERE =====
+   The whole game is landscape-first from the very first screen — save
+   slots, career creation, hub, race weekend, car, season, team, life,
+   email, chats, achievements, diary and career — not just the live
+   race. There is no portrait layout and no bottom tab bar anymore:
+   navigation is a fixed left rail on every screen, content flows in
+   wide multi-column dashboard grids, and sheets open wide. Held in
+   portrait on a phone, a rotate gate covers the game until the phone
+   is turned sideways (with an explicit portrait escape hatch for
+   hosts that cannot rotate). Same layout in Muse and on the phone —
+   only the width changes how many columns fit. */
+:root{--rail:78px}
+body{padding-bottom:0}
+.wrap{width:calc(100% - var(--rail) - var(--sal));max-width:1420px;margin:0 auto 0 calc(var(--rail) + var(--sal));
+ padding:calc(10px + var(--sat)) calc(16px + var(--sar)) calc(18px + var(--sab)) 16px}
+body.racing .wrap{width:auto;max-width:none;margin-left:0}
+#tabs{left:0;right:auto;top:0;bottom:0;width:calc(var(--rail) + var(--sal));flex-direction:column;align-items:center;gap:4px;
+ border-top:0;border-right:1px solid var(--line);overflow-y:auto;overflow-x:hidden;
+ padding:calc(10px + var(--sat)) 6px calc(10px + var(--sab)) calc(6px + var(--sal))}
+#tabs button{flex:0 0 auto;width:100%;padding:10px 1px 8px;min-height:58px;border-radius:13px;font-size:10.5px}
+#tabs button.on{background:var(--sel);color:#ffb4ab;box-shadow:inset 3px 0 0 var(--red)}
+#tabs .badge{top:4px;right:6px}
+.railBrand{display:flex;flex-direction:column;align-items:center;gap:5px;padding:2px 0 8px;text-align:center}
+.railBrand .rbLogo{width:46px;height:46px;border-radius:12px;overflow:hidden;line-height:0;border:1px solid var(--line)}
+.railBrand .rbName{font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;line-height:1.25;color:var(--txt)}
+.railBrand .rbSub{font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--red)}
+.railVer{margin-top:auto;padding-top:10px;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10px;color:var(--mut);text-align:center;line-height:1.5}
+.railVer button{width:100%;min-height:40px;padding:7px 1px;font-size:15px;margin-bottom:6px}
+/* compact one-strip header: team | next race | money, all on one line */
+#hdr{margin:calc(-10px - var(--sat)) calc(-16px - var(--sar)) 12px -16px;
+ padding:calc(8px + var(--sat)) calc(16px + var(--sar)) 8px 16px}
+.hdrNext{flex:1;min-width:0;text-align:center}
+.hdrNext .hnK{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10px;font-weight:700;letter-spacing:.14em;color:var(--red)}
+.hdrNext .hnT{font-size:19px;font-weight:900;text-transform:uppercase;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdrNext .hnS{font-size:11.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* every screen is a wide dashboard grid */
+.screenGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(370px,100%),1fr));gap:12px;align-items:start}
+.screenGrid>*{min-width:0}
+.screenGrid>.card,.screenGrid>.banner{margin:0}
+.screenGrid>h1,.screenGrid>h2,.screenGrid>h3,.screenGrid>.kicker,.screenGrid>.intro,.screenGrid>.seg,
+.screenGrid>.banner,.screenGrid>.grid,.screenGrid>.row,.screenGrid>p,.screenGrid>.ver{grid-column:1/-1}
+.screenGrid>h2{margin:2px 0 0}
+.screenGrid>h3{margin:6px 0 0}
+.screenGrid>svg{grid-column:1/-1;width:min(780px,100%);height:auto;max-height:240px;justify-self:center}
+.carArt{display:block;width:min(780px,100%);height:auto}
+.screenGrid>button{justify-self:start}
+.screenGrid>button.cta{justify-self:stretch}
+.screenGrid>.grid:not(.g2):not(.g3){grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr))}
+.screenGrid>.grid.g3{grid-template-columns:repeat(6,1fr)}
+.screenGrid>.grid.g3 .card{margin:0}
+@media(min-width:1050px){.screenGrid>.card:has(table){grid-column:span 2}}
+body[data-tab="email"] .screenGrid,body[data-tab="office"] .screenGrid,
+body[data-tab="phone"] .screenGrid,body[data-tab="diary"] .screenGrid{grid-template-columns:1fr;max-width:1080px}
+body[data-tab="email"] .screenGrid>.grid{grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr))}
+.chatList{max-height:min(56vh,520px)}
+/* career creation: two horizontal columns, contract on the right */
+.createCols{display:grid;grid-template-columns:minmax(320px,5fr) minmax(400px,7fr);gap:8px 22px;align-items:start;grid-column:1/-1}
+.createCol{min-width:0}
+.createCol .grid:not(.g2){grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+.createCol .grid.pathGrid{grid-template-columns:1fr}
+.createCol .card{margin:12px 0}
+/* drawer menu opens wide with two-column items */
+#drawer{width:min(560px,94vw)}
+.menuGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:2px 10px}
+/* sheets open wide and centred, sized for landscape height */
+.modal{align-items:center;padding:calc(12px + var(--sat)) calc(12px + var(--sar)) calc(12px + var(--sab)) calc(12px + var(--sal))}
+.sheet{max-width:1060px;border-radius:18px;padding:18px 20px calc(18px + var(--sab));
+ max-height:calc(100dvh - var(--sat) - var(--sab) - 24px)}
+.toast{bottom:calc(18px + var(--sab))}
+/* short landscape phones: tighten so more game fits the height */
+@media(orientation:landscape) and (max-height:520px){
+ .wrap{padding-top:calc(6px + var(--sat))}
+ #hdr{margin-top:calc(-6px - var(--sat));margin-bottom:8px;padding-top:calc(6px + var(--sat));padding-bottom:6px}
+ .hdrNext .hnT{font-size:16px}
+ #tabs button{min-height:50px;padding:7px 1px 6px}
+ .card{padding:13px 14px}
+ h1{font-size:29px}h2{font-size:19px}
+ .kpi{padding:10px 6px}.kpi .v{font-size:20px}
+ .chatList{max-height:calc(100dvh - 250px)}
+}
+/* narrower widths (portrait escape hatch / small windows): rail stays,
+   columns collapse — still no bottom bar, still the same game */
+@media(max-width:900px){
+ :root{--rail:66px}
+ .hdrNext .hnS{display:none}
+ .railBrand .rbName{font-size:9px}
+ .railBrand .rbSub{font-size:7.5px;letter-spacing:.04em}
+}
+@media(orientation:portrait) and (max-width:900px){
+ .createCols{grid-template-columns:1fr}
+ .screenGrid>.grid.g3{grid-template-columns:repeat(3,1fr)}
+}
+@media(orientation:landscape) and (max-width:760px){.createCols{grid-template-columns:minmax(250px,5fr) minmax(300px,7fr)}}
+@media(max-width:560px){
+ .screenGrid{grid-template-columns:1fr}
+ .wrap{padding-right:calc(10px + var(--sar));padding-left:10px}
+ #hdr{margin-right:calc(-10px - var(--sar));margin-left:-10px;padding-right:calc(10px + var(--sar));padding-left:10px}
+ .hdrNext{display:none}
+}
+/* rotate gate: portrait phones get the horizontal game, sideways */
+#rotateGate{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;
+ background:radial-gradient(120% 90% at 50% 0%,#1a1114 0%,var(--bg) 62%);padding:24px;text-align:center}
+#rotateGate .rgInner{max-width:420px}
+#rotateGate .rgPhone{font-size:64px;line-height:1;display:inline-block;animation:rgTurn 1.8s ease-in-out infinite}
+@keyframes rgTurn{0%,25%{transform:rotate(0)}55%,100%{transform:rotate(-90deg)}}
+@media(prefers-reduced-motion:reduce){#rotateGate .rgPhone{animation:none;transform:rotate(-90deg)}}
+#rotateGate h1{font-size:30px;margin:14px 0 8px}
+#rotateGate p{color:var(--mut);font-size:15px;margin:0 0 18px}
+#rotateGate .rgBtns{display:grid;gap:10px}
+#rotateGate button{padding:15px;font-size:15px}
+#rotateGate .rgVer{margin:16px 0 0;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11.5px;color:var(--mut)}
+@media(orientation:portrait) and (max-width:900px){
+ body:not(.portrait-ok) #rotateGate{display:flex}
+}
 </style>
 </head>
 <body>
 <div class="wrap" id="app"></div>
-<nav id="tabs" style="display:none"></nav>
+<nav id="tabs" aria-label="Game navigation"></nav>
+<div id="rotateGate" role="dialog" aria-label="Rotate your phone sideways">
+ <div class="rgInner">
+  <span class="rgPhone" aria-hidden="true">📱</span>
+  <h1>Turn your phone sideways</h1>
+  <p>F1 Manager is a <b style="color:var(--txt)">horizontal game from the first screen</b> — careers, hub, race weekend, car, season and chats are all laid out wide, like the race. Rotate your phone to landscape to play. If rotation is locked, turn off Portrait Orientation Lock in Control Centre.</p>
+  <div class="rgBtns">
+   <button class="btn-red" onclick="lockLandscape()">⛶ Fullscreen &amp; lock landscape</button>
+   <button onclick="playPortraitAnyway()">Continue in portrait anyway</button>
+  </div>
+  <p class="rgVer" id="rgVer"></p>
+ </div>
+</div>
 <div id="over"></div><div id="scrim" onclick="toggleDrawer(false)"></div><aside id="drawer" aria-label="Game menu"></aside>
 <script>
 "use strict";
 /* Game version — shown on screen; bump on every update so phones can tell they are current. */
-var GAME_VERSION="3.1.0";
-function versionFooter(){return '<p class="ver">F1 Manager v'+GAME_VERSION+' · saves stay on this device</p>'}
+var GAME_VERSION="3.2.0";
+function versionFooter(){return '<p class="ver">F1 Manager v'+GAME_VERSION+' · horizontal on every screen · saves stay on this device</p>'}
+/* ===== HORIZONTAL EVERYWHERE (v3.2) =====
+   One landscape layout for the whole game, identical in Muse and on
+   the phone. Where the browser allows it (Android Chrome), fullscreen
+   + orientation lock pins the game sideways; iPhone Safari cannot lock
+   orientation from a web page, so the rotate gate asks for the turn
+   and the layout itself is landscape-first either way. */
+function lockLandscape(){
+ function fail(){toast("🔄 Rotate your phone sideways — and turn off Portrait Orientation Lock if it's on")}
+ try{
+  var el=document.documentElement;
+  var p=(el.requestFullscreen?el.requestFullscreen():Promise.reject(new Error("no fullscreen")));
+  Promise.resolve(p).then(function(){
+   if(screen.orientation&&screen.orientation.lock)return screen.orientation.lock("landscape");
+   throw new Error("no orientation lock");
+  }).catch(fail);
+ }catch(e){fail()}
+}
+function playPortraitAnyway(){
+ document.body.classList.add("portrait-ok");
+ toast("Portrait for now — rotate anytime for the full horizontal game 🔄");
+}
+function railBrandHTML(){
+ return '<div class="railBrand"><span class="rbLogo">'+logoSVG(46)+'</span>'+
+ '<span class="rbName">F1<br>Manager</span><span class="rbSub">Horizontal</span></div>';
+}
+function railVersionHTML(){
+ return '<div class="railVer"><button aria-label="Fullscreen and lock landscape" title="Fullscreen & lock landscape" onclick="lockLandscape()">⛶</button>v'+GAME_VERSION+'</div>';
+}
+function showBrandRail(){
+ var tabs=$("tabs");if(!tabs)return;
+ tabs.style.display="flex";
+ tabs.innerHTML=railBrandHTML()+railVersionHTML();
+}
 /* ============ AUTO-UPDATE CHECK ============
    When this page is hosted (GitHub Pages), quietly fetch a fresh copy and
    compare versions. If a newer build is live, offer a one-tap update that
@@ -918,21 +1073,26 @@ var TABS=[["hub","Hub"],["race","Race"],["car","Car"],["season","Season"]];
 function render(keepScroll){
  var _y=keepScroll?(window.scrollY||0):0;
  var tabs=$("tabs");
- if(!S){document.body.classList.remove("racing");tabs.style.display="none";renderSlots();return}
+ if(!S){document.body.classList.remove("racing");document.body.dataset.tab="slots";showBrandRail();renderSlots();return}
  ensureSeasonData();
- if(S.retired){tabs.style.display="none";renderDrawer();$("app").innerHTML=vRetired()+versionFooter();window.scrollTo(0,0);return}
+ if(S.retired){document.body.classList.remove("racing");document.body.dataset.tab="retired";showBrandRail();renderDrawer();
+  $("app").innerHTML='<div class="screenGrid">'+vRetired()+'</div>'+versionFooter();window.scrollTo(0,0);return}
  var racing=(tab==="race"&&R&&!R.over);
  document.body.classList.toggle("racing",!!racing);
+ document.body.dataset.tab=tab;
  tabs.style.display=racing?"none":"flex";
- tabs.innerHTML=TABS.map(function(t){return '<button class="'+(tab===t[0]?"on":"")+'" aria-label="'+t[1]+' tab" onclick="go(\''+t[0]+'\')"><span class="ic">'+tabIcon(t[0])+'</span>'+t[1]+'</button>'}).join("")+
- '<button aria-label="Open menu" onclick="toggleDrawer(true)"><span class="ic" style="font-size:21px;line-height:21px">☰</span>Menu'+(unreadTotal()?'<span class="badge">'+unreadTotal()+'</span>':"")+'</button>';
+ tabs.innerHTML=railBrandHTML()+TABS.map(function(t){return '<button class="'+(tab===t[0]?"on":"")+'" aria-label="'+t[1]+' tab" onclick="go(\''+t[0]+'\')"><span class="ic">'+tabIcon(t[0])+'</span>'+t[1]+'</button>'}).join("")+
+ '<button aria-label="Open menu" onclick="toggleDrawer(true)"><span class="ic" style="font-size:21px;line-height:21px">☰</span>Menu'+(unreadTotal()?'<span class="badge">'+unreadTotal()+'</span>':"")+'</button>'+
+ railVersionHTML();
  renderDrawer();
- var h=racing?"":header();
- if(tab==="hub")h+=vHub();else if(tab==="race"||tab==="practice")h+=vRace();else if(tab==="car")h+=vCar();else if(tab==="season")h+=vSeason();
- else if(tab==="team")h+=vTeam();else if(tab==="life")h+=vLife();else if(tab==="email")h+=vEmail();
- else if(tab==="office")h+=vOffice();else if(tab==="phone")h+=vPhone();
- else if(tab==="achievements")h+=vAchievements();else if(tab==="diary")h+=vDiary();else h+=vCareer();
- if(!racing)h+=versionFooter();
+ var screen="";
+ if(tab==="hub")screen=vHub();else if(tab==="race"||tab==="practice")screen=vRace();else if(tab==="car")screen=vCar();else if(tab==="season")screen=vSeason();
+ else if(tab==="team")screen=vTeam();else if(tab==="life")screen=vLife();else if(tab==="email")screen=vEmail();
+ else if(tab==="office")screen=vOffice();else if(tab==="phone")screen=vPhone();
+ else if(tab==="achievements")screen=vAchievements();else if(tab==="diary")screen=vDiary();else screen=vCareer();
+ /* live race keeps its full-screen stage; every other screen is a
+    wide multi-column dashboard inside the horizontal shell */
+ var h=racing?screen:header()+'<div class="screenGrid">'+screen+'</div>'+versionFooter();
  $("app").innerHTML=h;
  if(tab==="race"&&R)drawRace();
  var cl=$("chatList");if(cl)cl.scrollTop=cl.scrollHeight;
@@ -946,21 +1106,24 @@ function header(){
  return '<div id="hdr"><div class="row" style="flex-wrap:nowrap;gap:12px">'+
  '<button class="burger" aria-label="Open menu" onclick="toggleDrawer(true)">☰'+(unreadTotal()?'<span class="badge">'+unreadTotal()+'</span>':"")+'</button>'+
  '<span class="cbar" style="background:'+S.color+';width:8px;min-height:38px"></span>'+
- '<div style="min-width:0;flex:1"><div style="font-weight:800;font-size:17px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(myTeam().name)+'</div>'+
- '<div class="mut small" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+S.series+' · '+esc(S.role)+(S.path==="join"?" · "+esc(S.dept):"")+' · R'+Math.min(S.round+1,cal.length)+'/'+cal.length+'</div></div>'+
+ '<div style="min-width:0;flex:0 1 300px"><div style="font-weight:800;font-size:17px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(myTeam().name)+'</div>'+
+ '<div class="mut small" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(S.name)+' · '+S.series+' · '+esc(S.role)+(S.path==="join"?" · "+esc(S.dept):"")+'</div></div>'+
+ '<div class="hdrNext"><div class="hnK">NEXT RACE · R'+Math.min(S.round+1,cal.length)+'/'+cal.length+' · CHAMPIONSHIP P'+myPos()+'</div>'+
+ '<div class="hnT">'+t.n+' Grand Prix</div>'+
+ '<div class="hnS">📅 '+fmtDate(currentDateObj(),true)+' · Season '+S.season+' ('+seasonYear()+') · '+t.c+
+ ' · 🏁 Race day <b style="color:var(--txt)">'+fmtDate(raceDateObj(Math.min(S.round,cal.length-1)),true)+'</b>'+
+ (S.birthday?' · 🎂 '+birthdayLabel():"")+'</div></div>'+
  '<div class="mono" style="text-align:right;flex-shrink:0"><div style="font-weight:700;color:var(--grn);line-height:1.15">'+money(S.budget)+'</div>'+
  '<div class="mut" style="font-size:11.5px">you '+money(S.money)+' · v'+GAME_VERSION+'</div></div>'+
- '</div></div>'+
- '<p class="kicker">NEXT RACE</p><h2 style="margin-top:2px">'+t.n+' Grand Prix</h2>'+
- '<div class="mut small" style="margin-top:-6px">📅 '+fmtDate(currentDateObj(),true)+' · '+esc(S.name)+' · Season '+S.season+' ('+seasonYear()+') · '+t.c+' · championship P'+myPos()+'</div>'+
- '<div class="small" style="margin-top:2px">🏁 Race day: <b>'+fmtDate(raceDateObj(Math.min(S.round,cal.length-1)),true)+'</b>'+(S.birthday?' · 🎂 Your birthday: '+birthdayLabel():"")+'</div>';
+ '</div></div>';
 }
 function renderSlots(){
  var used=slots.filter(function(x){return x}).length;
- var h='<div style="display:flex;gap:16px;align-items:center"><div style="flex-shrink:0;width:92px;height:92px;border-radius:20px;overflow:hidden;border:1px solid var(--line);line-height:0">'+logoSVG(92)+'</div><div>'+
- '<p class="kicker">F3 → F2 → FORMULA 1</p><h1 style="margin-bottom:2px">Your<br>Careers</h1></div></div>'+
- '<p class="intro">Start as a <b>staff member in one F3 department</b>, earn promotion to F2 department lead, then the F1 Team Principal seat — and finally <b>your own team</b>. You can keep up to <b>3 careers</b> saved on this device; every career auto-saves as you play. There is <b>no season limit</b> — race as many seasons as you like and retire whenever you choose.</p>';
- h+='<div class="banner info">📱 <b>Put it on your iPhone home screen:</b> open this page in Safari → Share → <b>Add to Home Screen</b>. It launches like an app, no login needed, and updates itself when a new version is published.</div>';
+ var h='<div class="screenGrid">'+
+ '<div style="display:flex;gap:16px;align-items:center;grid-column:1/-1"><div style="flex-shrink:0;width:92px;height:92px;border-radius:20px;overflow:hidden;border:1px solid var(--line);line-height:0">'+logoSVG(92)+'</div><div>'+
+ '<p class="kicker">F3 → F2 → FORMULA 1 · HORIZONTAL ON EVERY SCREEN</p><h1 style="margin-bottom:2px">Your Careers</h1>'+
+ '<p class="intro" style="margin-top:4px">Start as a <b>staff member in one F3 department</b>, earn promotion to F2 department lead, then the F1 Team Principal seat — and finally <b>your own team</b>. Up to <b>3 careers</b> saved on this device, auto-saved as you play, <b>no season limit</b>.</p></div></div>';
+ h+='<div class="banner info">🔄 <b>Play sideways:</b> the whole game — this screen, career creation, hub, race weekend, car, season, chats — is horizontal from the start, the same in Muse and on your phone. 📱 <b>iPhone home screen:</b> Safari → Share → <b>Add to Home Screen</b>; it launches like an app, no login, and updates itself (you are on <b>v'+GAME_VERSION+'</b>).</div>';
  slots.forEach(function(s,i){
   if(!s){
    h+='<div class="card dashed"><p class="mono" style="font-size:12px;font-weight:700;text-transform:uppercase;color:var(--mut);margin:0">Save slot '+(i+1)+' · empty</p>'+
@@ -980,7 +1143,7 @@ function renderSlots(){
   }});
  h+='<p class="small mut" style="text-align:center">'+(used>=3?"All 3 save slots are full — delete a career above to start another.":used+" of 3 save slots used. Starting a new career never deletes your others.")+'</p>';
  h+='<div class="card"><h3>Download this game as a file</h3><p class="small mut" style="margin-top:0">Save a single HTML file you can keep on your phone and open anytime, fully offline.</p><button class="btn-blu" onclick="downloadGame()">⬇️ Download F1-Manager.html</button></div>';
- h+=versionFooter();
+ h+='</div>'+versionFooter();
  $("app").innerHTML=h;
 }
 function loadSlot(i){cur=i;S=slots[i];tab="hub";render()}
@@ -1003,19 +1166,21 @@ function renderCreate(){
  var sal=createSalary();
  var f3Sals=SERIES.F3.teams.map(function(t,i){return f3Salary(i)});
  var calRounds=cf.calMode==="full"?fullRounds("F3"):8;
- var h='<button onclick="S=null;render()" style="margin-bottom:14px">← Back to your saved careers</button>'+
+ document.body.dataset.tab="create";showBrandRail();
+ var h='<div class="screenGrid"><button onclick="S=null;render()">← Back to your saved careers</button>'+
  '<p class="kicker">NEW CAREER · SAVE SLOT '+(cf.slot+1)+' OF 3 · F3 → F2 → FORMULA 1</p>'+
- '<h1>Road to<br>Team Principal</h1>'+
+ '<h1>Road to Team Principal</h1>'+
  '<p class="intro">Everyone starts at the bottom: a <b>staff member in one F3 department</b> — Aerodynamics, Chassis, Powertrain or Quality Control. Find breakthroughs in department mini-games, help your team finish <b>P3 or better</b> and F2 teams offer you a department-lead job (you choose the team and salary). P3 again in F2 and Formula 1 teams — McLaren, Ferrari, Red Bull, Mercedes — offer you the Team Principal seat. Three straight top-3 F1 seasons unlocks the final dream: <b>starting your own team</b>. Features stay locked until you unlock each stage, and your personal life grows with your career.</p>';
- h+='<label for="cfName">Your name</label><input type="text" id="cfName" placeholder="e.g. Adithyan" value="'+esc(cf.name||"")+'">';
+ h+='<div class="createCols"><div class="createCol">';
+ h+='<label for="cfName" style="margin-top:0">Your name</label><input type="text" id="cfName" placeholder="e.g. Adithyan" value="'+esc(cf.name||"")+'">';
  h+='<label for="cfBirth">🎂 Your date of birth</label><input type="date" id="cfBirth" value="'+esc(cf.birthday||"")+'" onchange="cf.birthday=this.value">'+
  '<p class="small mut" style="margin:6px 0 0">The game runs on a real calendar — seasons start in March '+2026+', every Grand Prix has a date, and the team, your family and friends will celebrate your birthday when the in-game date reaches it.</p>';
- h+='<p class="lab">How your career starts</p><div class="grid">'+
+ h+='<p class="lab">How your career starts</p><div class="grid pathGrid">'+
  '<button class="pick '+(cf.path==="join"?"sel":"")+'" onclick="cfSet(\'path\',\'join\')" aria-pressed="'+(cf.path==="join")+'"><span style="flex:1">'+
  '<span style="display:block;font-size:17px;font-weight:900;text-transform:uppercase;line-height:1.2">👥 Join an F3 team as department staff</span>'+
  '<span class="small mut" style="display:block;margin-top:5px;line-height:1.5">Sign with an established F3 team — Prema, Trident, ART and more — as a <b style="color:var(--txt)">staff member in one department</b>. Your access is <b style="color:var(--txt)">locked down at first</b>: practice &amp; setup work in the Race tab and your department mini-game tasks only — the Car menu is view-only (specifications, no design or manufacturing) until you\'re F1 Team Principal. No race management until F2, no finances or driver signings until you run the team. Finish P3 or better and you choose your F2 team and salary; miss P3 and you stay in F3 another season.</span>'+
  '<span style="display:flex;gap:6px;flex-wrap:wrap;margin-top:9px"><span class="chip">1 department</span><span class="chip">Mini-game breakthroughs</span><span class="chip">P3 = promotion offers</span></span>'+
- '<span style="display:block;background:var(--panel2);border-radius:12px;padding:10px 12px;margin-top:11px;font-size:13.5px;font-weight:600">💰 Your starting salary: <span class="sal"><span class="mono">'+money(f3Salary(cf.teamIdx))+'/season</span></span> with '+esc(SERIES.F3.teams[cf.teamIdx].name)+' — pick a different team below and this updates. F3 teams pay '+money(Math.min.apply(null,f3Sals))+'–'+money(Math.max.apply(null,f3Sals))+'/season depending on the team.</span>'+
+ '<span style="display:block;background:var(--panel2);border-radius:12px;padding:10px 12px;margin-top:11px;font-size:13.5px;font-weight:600">💰 Your starting salary: <span class="sal"><span class="mono">'+money(f3Salary(cf.teamIdx))+'/season</span></span> with '+esc(SERIES.F3.teams[cf.teamIdx].name)+' — pick a different team on the right and this updates. F3 teams pay '+money(Math.min.apply(null,f3Sals))+'–'+money(Math.max.apply(null,f3Sals))+'/season depending on the team.</span>'+
  '</span>'+(cf.path==="join"?'<span class="tick">✓</span>':"")+'</button>'+
  '<button class="pick '+(cf.path==="own"?"sel":"")+'" onclick="cfSet(\'path\',\'own\')" aria-pressed="'+(cf.path==="own")+'"><span style="flex:1">'+
  '<span style="display:block;font-size:17px;font-weight:900;text-transform:uppercase;line-height:1.2">🏆 Start my own F3 team</span>'+
@@ -1023,6 +1188,7 @@ function renderCreate(){
  '<span style="display:flex;gap:6px;flex-wrap:wrap;margin-top:9px"><span class="chip">Full control</span><span class="chip">Your name, your colours</span><span class="chip">Zero to glory</span></span>'+
  '<span style="display:block;background:var(--panel2);border-radius:12px;padding:10px 12px;margin-top:11px;font-size:13.5px;font-weight:600">💰 Your starting salary: <span class="sal"><span class="mono">'+money(0.05)+'/season</span></span> as founder &amp; team boss.</span>'+
  '</span>'+(cf.path==="own"?'<span class="tick">✓</span>':"")+'</button></div>';
+ h+='</div><div class="createCol">';
  if(cf.path==="join"){
   h+='<p class="lab">Which team do you join?</p><div class="grid">'+SERIES.F3.teams.map(function(t,i){
    return '<button class="pick '+(cf.teamIdx===i?"sel":"")+'" onclick="cfSet(\'teamIdx\','+i+')" aria-pressed="'+(cf.teamIdx===i)+'">'+
@@ -1060,7 +1226,7 @@ function renderCreate(){
  h+='<button class="btn-red cta" style="padding:16px;font-size:15px;line-height:1.35" onclick="startCareer()">'+
  (cf.path==="own"?"Found my F3 team":"Join "+esc(SERIES.F3.teams[cf.teamIdx].name)+" — F3 "+esc(cf.dept)+" staff")+' · '+money(sal)+'/season</button>'+
  '<p class="small mut" style="text-align:center">This career saves in slot '+(cf.slot+1)+' and auto-saves as you play — your other saved careers stay untouched. On iPhone, add this page to your Home Screen from Safari\'s Share menu to play it like an app.</p>';
- h+=versionFooter();
+ h+='</div></div></div>'+versionFooter();
  $("app").innerHTML=h;
 }
 function cfSet(k,v){var n=$("cfName");if(n)cf.name=n.value;var b=$("cfBirth");if(b)cf.birthday=b.value;var t=$("cfTeam");if(t)cf.teamName=t.value;cf[k]=v;renderCreate()}
@@ -1480,8 +1646,8 @@ function engineerTips(){
 }
 function practiceSection(){
  var t=track(),sc=setupScore(),plan=practicePlan(),done=practiceDoneCount(),closed=practiceClosed();
- var h='<h3 style="margin-top:18px">🔧 Practice &amp; car setup</h3>';
- h+='<div class="card"><h3>Practice sessions — '+t.n+' GP</h3>'+
+ var h='';
+ h+='<div class="card"><h3>🔧 Practice &amp; car setup — '+t.n+' GP</h3>'+
  '<p class="small" style="margin:0 0 2px"><b>'+weekendFormatLabel()+'</b></p>'+
  plan.map(function(p,i){
   var st=i<done?'<span class="pill grn">✓ Done</span>':closed?'<span class="pill">Missed</span>':i===done?'<span class="pill red">Next</span>':'<span class="pill">Upcoming</span>';
@@ -1819,7 +1985,7 @@ function vCar(){
 /* ============ TEAM MANAGEMENT ============ */
 function lockCard(title,why){return '<div class="card lock"><h3>🔒 '+title+'</h3><p class="small mut">'+why+'</p></div>'}
 function carSVG(){
- return '<svg viewBox="0 0 320 110" style="width:100%"><rect width="320" height="110" rx="12" fill="#0b0e13"/>'+
+ return '<svg class="carArt" viewBox="0 0 320 110" role="img" aria-label="Your car in team colours"><rect width="320" height="110" rx="12" fill="#0b0e13"/>'+
  '<path d="M20 78 L90 74 L120 52 L205 50 L245 66 L300 72 L304 82 L286 86 L40 86 Z" fill="'+S.color+'"/>'+
  '<path d="M128 52 L152 34 L196 34 L214 50 Z" fill="#1c232f"/><rect x="14" y="40" width="10" height="38" rx="3" fill="'+S.color2+'"/>'+
  '<rect x="6" y="34" width="30" height="9" rx="3" fill="'+S.color2+'"/><path d="M282 68 L314 60 L314 72 L290 78 Z" fill="'+S.color2+'"/>'+
@@ -1940,19 +2106,18 @@ function vRace(){
   '<p class="small mut" style="margin-bottom:0">The whole weekend lives here: practice &amp; setup first, then '+(isSprintWeekend()?"Sprint Qualifying, the Sprint, Grand Prix qualifying":"qualifying")+' and the race.</p></div>';
   h+=practiceSection();
   ensureMyDriverRatings();
-  h+='<h3 style="margin-top:18px">🧑‍🏎️ Your drivers vs the car</h3><div class="card">'+
+  h+='<div class="card"><h3>🧑‍🏎️ Your drivers vs the car</h3>'+
    '<p class="small mut" style="margin-top:0">Car strength <b style="color:var(--txt)">'+Math.round(teamStr())+'</b> counts for 58% of performance; each driver\'s rating counts for 42%. Qualifying uses <b style="color:var(--txt)">Q</b>, the race uses <b style="color:var(--txt)">RP</b> — and <b style="color:var(--txt)">AW</b> keeps them out of trouble.</p>'+
    S.drivers.map(function(d,i){return driverCardHTML(d.name,myTeam().name,myTeam().color,S.teamIdx,i)}).join("")+
    ratingLegend()+
    '<button class="btn-gold" style="width:100%;margin-top:10px" onclick="goSeason(\'drivers\')">🧑‍🏎️ All '+S.series+' driver ratings</button></div>';
-  h+='<h3 style="margin-top:18px">'+(isSprintWeekend()?"⚡ Sprint, qualifying &amp; race":"⏱ Qualifying &amp; race")+'</h3>';
   if(isSprintWeekend()&&!S.sprintDone){
    h+='<div class="card" id="qualiCard" style="border-color:var(--gold)"><h3>⚡ Sprint Qualifying & Sprint race</h3>'+
    '<p class="small mut">Sprint weekend order: FP1 → <b>Sprint Qualifying & Sprint</b> (points for the top 8: 8-7-6-5-4-3-2-1) → Grand Prix qualifying → Grand Prix. The Sprint result does not set the Grand Prix grid.</p>'+
    '<p class="small mut">Setup confidence <b style="color:var(--gold)">'+setupScore()+'%</b> · Track confidence <b>'+Math.round(S.trackConf)+'%</b>'+(practiceLeft()>0?' · ⚠️ FP1 not run yet — running the Sprint closes practice.':"")+'</p>'+
    '<button class="btn-gold" style="width:100%;padding:15px" onclick="runSprint()">⚡ Run Sprint Qualifying & Sprint</button></div>';
   }
-  h+='<div class="card" '+(isSprintWeekend()&&!S.sprintDone?"":'id="qualiCard" ')+'><p class="small mut">Setup confidence <b style="color:var(--gold)">'+setupScore()+'%</b> · Track confidence <b>'+Math.round(S.trackConf)+'%</b>. '+
+  h+='<div class="card" '+(isSprintWeekend()&&!S.sprintDone?"":'id="qualiCard" ')+'><h3>⏱ Qualifying &amp; race</h3><p class="small mut">Setup confidence <b style="color:var(--gold)">'+setupScore()+'%</b> · Track confidence <b>'+Math.round(S.trackConf)+'%</b>. '+
   (practiceLeft()>0&&!practiceClosed()?'You still have '+practiceLeft()+' practice session'+(practiceLeft()>1?"s":"")+' left — qualifying closes practice for the weekend.':'Practice complete — the car is as ready as it gets.')+'</p>'+
   '<button class="btn-red" style="width:100%;padding:15px" '+(isSprintWeekend()&&!S.sprintDone?"disabled":"")+' onclick="runQuali()">⏱ '+
   (isSprintWeekend()&&!S.sprintDone?"Run the Sprint first":practiceLeft()>0&&!practiceClosed()?"Run qualifying (skip remaining practice)":"Run qualifying")+'</button></div>';
@@ -1970,7 +2135,7 @@ function vRace(){
  if(!R){
   h+='<div class="card"><h3>Race — '+SERIES[S.series].laps+' laps · ~20 seconds per lap</h3>'+
   '<p class="small mut">📡 Live race-control feed included: every overtake, spin, puncture, DNF, safety car, VSC and red flag is explained by name as it happens — nothing neutralises the race without a reason.</p>'+
-  '<p class="small mut">🚁 <b style="color:var(--txt)">Horizontal race view:</b> turn your phone sideways — the map fills the screen with all 20 drivers in a live tower on the left. Tap any driver in the tower to see their tyre life and fuel and highlight them on the circuit. The road is wide with red/white kerbs, cars run side by side without overlapping, and each lap takes about 20 seconds. Pause anytime for statistics, incidents and pit-wall calls.</p>'+
+  '<p class="small mut">🚁 <b style="color:var(--txt)">Horizontal race view:</b> like every screen in the game, the race is laid out sideways — the map fills the screen with all 20 drivers in a live tower on the left. Tap any driver in the tower to see their tyre life and fuel and highlight them on the circuit. The road is wide with red/white kerbs, cars run side by side without overlapping, and each lap takes about 20 seconds. Pause anytime for statistics, incidents and pit-wall calls.</p>'+
   (a.race?'<p class="small mut">You are on the pit wall: fuel, tyre and engine modes, pit stops and team orders are yours.</p>'+
    '<label>Your starting tyre compound</label><select id="startCompound">'+
    ["Auto","Soft","Medium","Hard"].map(function(x){return '<option>'+x+'</option>'}).join("")+'</select>'+
@@ -4827,7 +4992,7 @@ function vCareer(){
  '<button onclick="exportSave()">Export save</button></div>'+
  '<label>Import save (paste exported text)</label><div class="row"><input type="text" id="impIn" style="flex:1" placeholder="Paste save text…"><button onclick="importSave()">Import</button></div></div>';
  h+='<div class="card"><h3>Game version</h3><p class="small mut" style="margin-top:0">You are playing <b class="mono" style="color:var(--txt)">F1 Manager v'+GAME_VERSION+'</b>. When a new version is published to this page, the game offers a one-tap update automatically — your careers stay saved.</p><button class="btn-grn" onclick="_updChecked=0;checkForUpdate();toast(\'Checking for updates…\')">🔄 Check for updates now</button></div>';
- h+='<div class="card"><h3>📱 Install on iPhone</h3><p class="small mut">1. Download the game file above (or open this page in Safari).<br>2. Tap <b>Share → Add to Home Screen</b>.<br>3. Launch it from your home screen like an app — fully offline, no Muse login, saves stay on your phone.</p></div>';
+ h+='<div class="card"><h3>📱 Install on iPhone — horizontal everywhere</h3><p class="small mut">1. Open this page in Safari (the same v'+GAME_VERSION+' you see in Muse — check the version in the left rail if the phone looks different, then use <b>Check for updates</b> above).<br>2. Tap <b>Share → Add to Home Screen</b>.<br>3. Launch it sideways from your home screen like an app — every screen is horizontal, no Muse login, saves stay on your phone.</p></div>';
  h+='<div class="row"><button class="btn-gold" style="flex:1" onclick="go(\'achievements\')">🏆 Achievements dashboard</button><button class="btn-blu" style="flex:1" onclick="go(\'diary\')">📔 Life diary</button></div>';
  h+='<div class="card"><h3>Career summary</h3><p class="small">Wins '+S.wins+' · Podiums '+S.podiums+' · F1 top-3 streak '+S.top3Streak+'/3'+(S.ownTeamUnlocked?" · 🏆 Own-team founding unlocked!":"")+'<br>Calendar: '+calendarLabel()+'<br><span class="mut">Real world: F3 10 rounds · F2 14 · F1 24. Switching keeps your points and your next Grand Prix where possible.</span></p>'+
  '<div class="seg"><button class="'+(S.calMode==="quick"?"on":"")+'" onclick="setCal(\'quick\')">Quick · '+(S.series==="F1"?10:8)+' rounds</button><button class="'+(S.calMode==="full"?"on":"")+'" onclick="setCal(\'full\')">Real '+S.series+' · '+fullRounds(S.series)+' rounds</button></div></div>';
@@ -5138,13 +5303,14 @@ function renderDrawer(){
  '<p class="small mut" style="margin:0">'+esc(myTeam().name)+' · '+S.series+' '+seasonYear()+'</p>'+
  '<p class="small mut" style="margin:2px 0 0">📅 '+fmtDate(currentDateObj(),true)+(S.birthday?' · 🎂 '+birthdayLabel():"")+'</p></div>'+
  '<button aria-label="Close menu" onclick="toggleDrawer(false)" style="min-width:44px">✕</button></div>'+
- '<div style="height:10px"></div>'+
+ '<div style="height:10px"></div><div class="menuGrid">'+
  MENU.map(function(m){
   var on=(m[0]==="drivers"||m[0]==="cars")?(tab==="season"&&seasonView===m[0]):tab===m[0];
   var act=(m[0]==="drivers"||m[0]==="cars")?"goSeason('"+m[0]+"')":"go('"+m[0]+"')";
   return '<button class="menuItem '+(on?"on":"")+'" onclick="'+act+'"><span class="mi">'+m[1]+'</span><span class="grow">'+m[2]+'</span>'+menuBadge(m[0])+'</button>'}).join("")+
- soundControlsHTML()+
- '<p class="ver" style="text-align:left">F1 Manager v'+GAME_VERSION+'</p>';
+ '</div>'+soundControlsHTML()+
+ '<button style="width:100%;margin-top:8px" onclick="lockLandscape()">⛶ Fullscreen &amp; lock landscape</button>'+
+ '<p class="ver" style="text-align:left">F1 Manager v'+GAME_VERSION+' · horizontal on every screen</p>';
 }
 function toggleDrawer(open){
  var d=$("drawer"),sc=$("scrim");if(!d||!sc)return;
@@ -5876,6 +6042,7 @@ function addDiaryNote(){
 
 /* ============ INIT ============ */
 installIcon();
+var _rgv=$("rgVer");if(_rgv)_rgv.textContent="F1 Manager v"+GAME_VERSION+" · same version in Muse and on your phone";
 render();
 checkForUpdate();
 </script>
